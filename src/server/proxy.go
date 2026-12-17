@@ -115,6 +115,11 @@ Host: https://` + host + `/`))
 		return
 	}
 
+	if strings.HasPrefix(uri, "/collaps.txt") && dom.RobotsTxt != "" {
+		w.Write([]byte("collaps4084056209"))
+		return
+	}
+
 	// file request?
 	if file, err := s.fileService.GetFile(dom.ID, path); err == nil {
 		log.Printf("%s STAT\n", path)
